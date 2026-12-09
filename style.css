@@ -717,3 +717,14 @@ footer p {
     height: 220px;
   }
 }
+#productModal {
+  align-items: flex-start !important;
+  overflow-y: auto !important;
+  padding-top: 35px !important;
+  padding-bottom: 35px !important;
+}
+
+#productModal .modal-content {
+  margin-top: 20px !important;
+  margin-bottom: 30px !important;
+}
