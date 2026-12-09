@@ -62,7 +62,7 @@ $("adminButton").addEventListener("click", () => {
 
 $("closeModal").addEventListener("click", () => hide("loginModal"));
 
-// ADMIN LOGIN — SUPABASE AUTH
+// ADMIN LOGIN
 $("loginForm").addEventListener("submit", async e => {
   e.preventDefault();
 
@@ -102,7 +102,7 @@ $("logoutButton").addEventListener("click", async () => {
   $("adminPanel").style.display = "none";
 });
 
-// SAHIFA OCHILGANDA ADMIN HOLATINI TEKSHIRISH
+// ADMIN HOLATINI TEKSHIRISH
 async function checkAdminSession() {
   const { data } = await supabase.auth.getSession();
 
@@ -177,7 +177,7 @@ function renderProducts() {
   });
 }
 
-// MAHSULOTNING BATAFSIL SAHIFASI
+// MAHSULOT BATAFSIL
 function showProduct(id) {
   const p = products.find(x => String(x.id) === String(id));
   if (!p) return;
@@ -213,9 +213,7 @@ function showProduct(id) {
 
       <div class="detail-information">
         <h2>${safe(p.name)}</h2>
-
         <p class="detail-availability">MAVJUD</p>
-
         <h3 class="detail-price">${money(p.price)}</h3>
 
         <button id="detailBuyButton" type="button">
@@ -230,7 +228,6 @@ function showProduct(id) {
     </div>
   `;
 
-  // KICHIK RASMLARNI BOSISH
   $("productDetailContent").querySelectorAll("[data-image]").forEach(img => {
     img.addEventListener("click", () => {
       const index = Number(img.dataset.image);
@@ -402,7 +399,7 @@ async function loadAdminData() {
       });
   }
 
-  // BUYURTMALAR
+  // BUYURTMALAR — O‘CHIRISH TUGMASI BILAN
   const { data: orders, error: orderError } = await supabase
     .from("orders")
     .select("*")
@@ -417,8 +414,19 @@ async function loadAdminData() {
         <p>${safe(o.address)}</p>
         <p>${safe(o.phone)}</p>
         <p>${safe(o.telegram)}</p>
+        <button type="button" data-delete-order="${safe(o.id)}">
+          🗑 O‘CHIRISH
+        </button>
       </div>
     `).join("") || "Buyurtmalar yo‘q.";
+
+  $("adminOrderList")
+    .querySelectorAll("[data-delete-order]")
+    .forEach(btn => {
+      btn.addEventListener("click", () => {
+        deleteOrder(btn.dataset.deleteOrder);
+      });
+    });
 
   // SHIKOYATLAR
   const { data: complaints, error: complaintError } = await supabase
@@ -452,6 +460,25 @@ async function deleteProduct(id) {
   }
 
   await loadProducts();
+  await loadAdminData();
+}
+
+// BUYURTMANI O‘CHIRISH
+async function deleteOrder(id) {
+  if (!isAdmin || !confirm("Bu buyurtmani o‘chirmoqchimisiz?")) return;
+
+  const { error } = await supabase
+    .from("orders")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    alert("O‘chirishda xatolik: " + error.message);
+    console.error(error);
+    return;
+  }
+
+  alert("Buyurtma o‘chirildi!");
   await loadAdminData();
 }
 
@@ -528,52 +555,3 @@ setInterval(loadChat, 5000);
 setInterval(() => {
   if (isAdmin) loadAdminData();
 }, 15000);
-  // BUYURTMALAR
-  const { data: orders, error: orderError } = await supabase
-    .from("orders")
-    .select("*")
-    .order("id", { ascending: false });
-
-  $("adminOrderList").innerHTML = orderError
-    ? "Buyurtmalarni yuklab bo‘lmadi."
-    : (orders || []).map(o => `
-      <div class="admin-item">
-        <strong>${safe(o.product_name)}</strong>
-        <p>${safe(o.customer_name)}</p>
-        <p>${safe(o.address)}</p>
-        <p>${safe(o.phone)}</p>
-        <p>${safe(o.telegram)}</p>
-        <button type="button" data-delete-order="${safe(o.id)}">
-          🗑 O‘CHIRISH
-        </button>
-      </div>
-    `).join("") || "Buyurtmalar yo‘q.";
-
-  $("adminOrderList")
-    .querySelectorAll("[data-delete-order]")
-    .forEach(btn => {
-      btn.addEventListener("click", () => {
-        deleteOrder(btn.dataset.deleteOrder);
-      });
-    });
-// BUYURTMANI O‘CHIRISH
-async function deleteOrder(id) {
-  if (!isAdmin) return;
-
-  if (!confirm("Bu buyurtmani o‘chirmoqchimisiz?")) return;
-
-  const { error } = await supabase
-    .from("orders")
-    .delete()
-    .eq("id", id);
-
-  if (error) {
-    alert("O‘chirishda xatolik: " + error.message);
-    console.error(error);
-    return;
-  }
-
-  alert("Buyurtma o‘chirildi!");
-
-  await loadAdminData();
-}
