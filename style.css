@@ -11,7 +11,6 @@
   --text: #ffffff;
   --muted: #999999;
   --border: #292929;
-  --accent: #ffffff;
   --input: #171717;
 }
 
@@ -19,7 +18,7 @@ body {
   font-family: Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
-  transition: background .3s, color .3s;
+  transition: .3s;
 }
 
 body.light-mode {
@@ -28,7 +27,6 @@ body.light-mode {
   --text: #111111;
   --muted: #666666;
   --border: #dddddd;
-  --accent: #111111;
   --input: #eeeeee;
 }
 
@@ -41,20 +39,20 @@ button, a {
 }
 
 a {
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
 }
 
 .header {
-  width: 100%;
   min-height: 75px;
   padding: 15px 6%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
+  background: #000000;
+  color: #ffffff;
+  border-bottom: 1px solid #292929;
   position: sticky;
   top: 0;
   z-index: 100;
@@ -64,10 +62,11 @@ a {
   font-size: 27px;
   font-weight: 900;
   letter-spacing: 2px;
+  color: #ffffff;
 }
 
 .logo span {
-  color: #888;
+  color: #888888;
 }
 
 .header nav {
@@ -82,21 +81,28 @@ a {
 }
 
 .header nav a:hover {
-  opacity: .6;
+  color: #999999;
 }
 
 .header-actions {
   display: flex;
+  align-items: center;
   gap: 10px;
 }
 
 .theme-btn,
 .admin-btn {
-  background: var(--card);
-  color: var(--text);
-  border: 1px solid var(--border);
-  padding: 10px 14px;
+  width: 85px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: #111111;
+  color: white;
+  border: 1px solid #555555;
   border-radius: 5px;
+  font-size: 13px;
 }
 
 .hero {
@@ -127,7 +133,7 @@ a {
 }
 
 .hero h1 span {
-  color: #777;
+  color: #777777;
 }
 
 .hero > p:not(.tag) {
@@ -139,11 +145,10 @@ a {
   display: inline-block;
   margin-top: 30px;
   padding: 16px 30px;
-  background: white;
-  color: black;
+  background: #ffffff;
+  color: #000000;
   font-weight: bold;
   font-size: 12px;
-  letter-spacing: 1px;
   border-radius: 3px;
 }
 
@@ -200,12 +205,12 @@ a {
   border: 1px solid var(--border);
   overflow: hidden;
   border-radius: 7px;
-  transition: transform .2s, border-color .2s;
+  transition: .2s;
 }
 
 .product-card:hover {
   transform: translateY(-5px);
-  border-color: #888;
+  border-color: #888888;
 }
 
 .product-card > img {
@@ -238,19 +243,15 @@ a {
   width: 100%;
   padding: 14px;
   border: none;
-  background: white;
-  color: black;
+  background: #ffffff;
+  color: #000000;
   font-weight: 900;
   font-size: 12px;
-  letter-spacing: 1px;
   border-radius: 3px;
 }
 
-.buy-button:hover,
-.modal-box form button:hover,
-.complaint form button:hover,
-.chat-form button:hover {
-  background: #cccccc;
+button:hover {
+  opacity: .8;
 }
 
 .modal {
@@ -258,7 +259,7 @@ a {
   position: fixed;
   inset: 0;
   background: rgba(0,0,0,.85);
-  z-index: 500;
+  z-index: 9999;
   padding: 20px;
   overflow-y: auto;
   align-items: center;
@@ -327,11 +328,7 @@ a {
 .modal-box input:focus,
 .admin-panel input:focus,
 .complaint textarea:focus {
-  border-color: #888;
-}
-
-.modal-box input[type="file"] {
-  font-size: 12px;
+  border-color: #888888;
 }
 
 .detail-images {
@@ -346,10 +343,10 @@ a {
   height: 180px;
   object-fit: cover;
   border-radius: 5px;
-  background: #222;
+  background: #222222;
 }
 
-.product-detail-box > div > h3 {
+#productDetailContent > h3 {
   margin: 20px 0;
 }
 
@@ -388,11 +385,6 @@ a {
 
 .chat-section {
   border-top: 1px solid var(--border);
-}
-
-.muted {
-  color: var(--muted);
-  margin-bottom: 20px;
 }
 
 .chat-messages {
@@ -440,6 +432,12 @@ a {
   border-radius: 8px;
 }
 
+.admin-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
 .admin-panel h3 {
   font-size: 17px;
   margin: 40px 0 20px;
@@ -452,22 +450,48 @@ a {
 }
 
 .logout {
-  float: right;
   padding: 12px 20px;
   background: transparent;
   color: var(--text);
   border: 1px solid var(--border);
 }
 
+.admin-item {
+  padding: 15px;
+  margin: 10px 0;
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+
+.admin-item p,
+.admin-item span {
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.admin-item button {
+  display: block;
+  padding: 10px 15px;
+  margin-top: 12px;
+  background: #ffffff;
+  color: #000000;
+  border: none;
+  font-weight: bold;
+}
+
 footer {
   padding: 45px 7%;
   border-top: 1px solid var(--border);
   text-align: center;
+  background: #000000;
+  color: #ffffff;
 }
 
 footer p {
   margin-top: 15px;
-  color: var(--muted);
+  color: #999999;
   font-size: 11px;
 }
 
@@ -563,5 +587,11 @@ footer p {
 
   .detail-images img {
     height: 130px;
+  }
+
+  .theme-btn,
+  .admin-btn {
+    width: 85px;
+    height: 42px;
   }
 }
