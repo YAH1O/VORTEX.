@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VORTEX — Gaming Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo">VORTEX<span>.</span></div>
+  <nav>
+    <a href="#home">BOSH SAHIFA</a>
+    <a href="#products">MAHSULOTLAR</a>
+    <a href="#complaint">SHIKOYAT</a>
+    <a href="#chat">LIVE CHAT</a>
+  </nav>
+  <button id="adminButton" class="admin-btn">ADMIN</button>
+</header>
+
+<section class="hero" id="home">
+  <p class="tag">VORTEX GAMING STORE</p>
+  <h1>LEVEL UP<br><span>YOUR GAME.</span></h1>
+  <p>Gaming jihozlari uchun eng yaxshi manzil.</p>
+  <a href="#products" class="main-btn">XARID QILISH</a>
+</section>
+
+<section class="products" id="products">
+  <h2>MAHSULOTLAR</h2>
+  <div id="productList" class="product-list">
+    <p>Yuklanmoqda...</p>
+  </div>
+</section>
+
+<section class="complaint" id="complaint">
+  <h2>SHIKOYAT YUBORISH</h2>
+  <form id="complaintForm">
+    <input id="complaintName" placeholder="Ismingiz" maxlength="60" required>
+    <textarea id="complaintText" placeholder="Shikoyatingizni yozing..." maxlength="2000" required></textarea>
+    <button type="submit">YUBORISH</button>
+  </form>
+  <p id="complaintMessage"></p>
+</section>
+
+<section class="chat-section" id="chat">
+  <h2>VORTEX LIVE CHAT</h2>
+  <p class="muted">Barcha mijozlar bilan umumiy suhbat.</p>
+  <div id="chatMessages" class="chat-messages">
+    <p>Xabarlar yuklanmoqda...</p>
+  </div>
+  <form id="chatForm" class="chat-form">
+    <input id="chatName" placeholder="Ismingiz" maxlength="40" required>
+    <input id="chatText" placeholder="Xabaringiz..." maxlength="500" required>
+    <button type="submit">YUBORISH</button>
+  </form>
+  <p id="chatStatus"></p>
+</section>
+
+<div id="loginModal" class="modal">
+  <div class="modal-box">
+    <button id="closeModal" class="close">×</button>
+    <p class="tag">VORTEX CONTROL PANEL</p>
+    <h2>ADMIN LOGIN</h2>
+    <form id="loginForm">
+      <label>ADMIN EMAIL</label>
+      <input id="adminEmail" type="email" placeholder="Email" required>
+      <label>PASSWORD</label>
+      <input id="adminPassword" type="password" placeholder="Parol" required>
+      <button type="submit">KIRISH →</button>
+    </form>
+    <p id="loginMessage"></p>
+  </div>
+</div>
+
+<section id="adminPanel" class="admin-panel">
+  <h2>VORTEX ADMIN PANEL</h2>
+  <button id="logoutButton" class="logout">CHIQISH</button>
+
+  <h3>MAHSULOT QO‘SHISH</h3>
+  <form id="productForm">
+    <input id="productName" placeholder="Mahsulot nomi" maxlength="100" required>
+    <input id="productPrice" type="number" min="1" placeholder="Narxi (so‘m)" required>
+    <label>1-rasm</label>
+    <input id="productImage1" type="file" accept="image/*">
+    <label>2-rasm</label>
+    <input id="productImage2" type="file" accept="image/*">
+    <label>3-rasm</label>
+    <input id="productImage3" type="file" accept="image/*">
+    <button type="submit">MAHSULOT QO‘SHISH</button>
+  </form>
+  <p id="productStatus"></p>
+
+  <h3>MAHSULOTLAR</h3>
+  <div id="adminProductList"></div>
+
+  <h3>SHIKOYATLAR</h3>
+  <div id="complaintList"></div>
+</section>
+
+<footer>
+  <p>© 2026 VORTEX GAMING STORE</p>
+</footer>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
