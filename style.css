@@ -12,13 +12,14 @@
   --muted: #999999;
   --border: #292929;
   --input: #171717;
+  --header: #000000;
 }
 
 body {
   font-family: Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
-  transition: .3s;
+  transition: background .3s, color .3s;
 }
 
 body.light-mode {
@@ -28,6 +29,7 @@ body.light-mode {
   --muted: #666666;
   --border: #dddddd;
   --input: #eeeeee;
+  --header: #ffffff;
 }
 
 button, input, textarea {
@@ -50,9 +52,9 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  background: #000000;
-  color: #ffffff;
-  border-bottom: 1px solid #292929;
+  background: var(--header);
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -62,7 +64,6 @@ a {
   font-size: 27px;
   font-weight: 900;
   letter-spacing: 2px;
-  color: #ffffff;
 }
 
 .logo span {
@@ -81,7 +82,7 @@ a {
 }
 
 .header nav a:hover {
-  color: #999999;
+  color: var(--muted);
 }
 
 .header-actions {
@@ -98,9 +99,9 @@ a {
   align-items: center;
   justify-content: center;
   padding: 0;
-  background: #111111;
-  color: white;
-  border: 1px solid #555555;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
   border-radius: 5px;
   font-size: 13px;
 }
@@ -194,10 +195,12 @@ a {
   color: var(--muted);
 }
 
+/* BARCHA MAHSULOT KARTALARI TENG */
 .product-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
   gap: 25px;
+  align-items: stretch;
 }
 
 .product-card {
@@ -206,33 +209,45 @@ a {
   overflow: hidden;
   border-radius: 7px;
   transition: .2s;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
 }
 
 .product-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-4px);
   border-color: #888888;
 }
 
 .product-card > img {
   width: 100%;
   height: 240px;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
-  background: #1a1a1a;
+  background: var(--input);
+  padding: 10px;
 }
 
 .product-info {
   padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .product-info h3 {
   font-size: 17px;
   margin-bottom: 12px;
+  line-height: 1.4;
+  min-height: 48px;
 }
 
 .product-info p {
   color: var(--muted);
   margin-bottom: 18px;
+  font-weight: bold;
+  margin-top: auto;
 }
 
 .buy-button,
@@ -254,6 +269,7 @@ button:hover {
   opacity: .8;
 }
 
+/* MODALLAR */
 .modal {
   display: none;
   position: fixed;
@@ -331,29 +347,98 @@ button:hover {
   border-color: #888888;
 }
 
-.detail-images {
+/* UPG USLUBIDAGI MAHSULOT SAHIFASI */
+.product-page-modal {
+  max-width: 1050px;
+  padding: 40px;
+}
+
+.product-detail-content {
+  padding-top: 10px;
+}
+
+.detail-layout {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin: 20px 0;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 35px;
+  align-items: start;
 }
 
-.detail-images img {
+.detail-gallery {
+  min-width: 0;
+}
+
+.main-product-image {
   width: 100%;
-  height: 180px;
-  object-fit: cover;
+  height: 430px;
+  object-fit: contain;
+  background: var(--input);
+  border: 1px solid var(--border);
   border-radius: 5px;
-  background: #222222;
+  padding: 15px;
 }
 
-#productDetailContent > h3 {
-  margin: 20px 0;
+.detail-thumbnails {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+  flex-wrap: wrap;
 }
 
-#productDetailContent > p {
-  color: var(--muted);
-  line-height: 1.7;
+.detail-thumbnails img {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+  padding: 5px;
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.detail-thumbnails img.active {
+  border: 2px solid var(--text);
+}
+
+.detail-information h2 {
+  font-size: 27px;
+  line-height: 1.3;
   margin-bottom: 20px;
+}
+
+.detail-availability {
+  display: inline-block;
+  color: #4b9b63;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.detail-price {
+  font-size: 28px;
+  margin-bottom: 25px;
+}
+
+.detail-information #detailBuyButton {
+  max-width: 320px;
+  padding: 17px;
+  margin-bottom: 30px;
+}
+
+.detail-advantages {
+  border-top: 1px solid var(--border);
+  padding-top: 25px;
+  line-height: 1.7;
+}
+
+.detail-advantages h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.detail-advantages p {
+  color: var(--muted);
+  white-space: pre-line;
 }
 
 #orderProductInfo {
@@ -364,6 +449,12 @@ button:hover {
   font-weight: bold;
 }
 
+#orderProductInfo p {
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+/* SHIKOYAT */
 .complaint {
   border-top: 1px solid var(--border);
 }
@@ -383,6 +474,7 @@ button:hover {
   resize: vertical;
 }
 
+/* LIVE CHAT */
 .chat-section {
   border-top: 1px solid var(--border);
 }
@@ -422,6 +514,7 @@ button:hover {
   width: auto;
 }
 
+/* ADMIN PANEL */
 .admin-panel {
   display: none;
   padding: 50px 7%;
@@ -481,17 +574,18 @@ button:hover {
   font-weight: bold;
 }
 
+/* FOOTER */
 footer {
   padding: 45px 7%;
   border-top: 1px solid var(--border);
   text-align: center;
-  background: #000000;
-  color: #ffffff;
+  background: var(--header);
+  color: var(--text);
 }
 
 footer p {
   margin-top: 15px;
-  color: #999999;
+  color: var(--muted);
   font-size: 11px;
 }
 
@@ -505,6 +599,7 @@ footer p {
   font-size: 13px;
 }
 
+/* TELEFON VA PLANShet */
 @media(max-width: 750px) {
   .header {
     flex-wrap: wrap;
@@ -585,13 +680,40 @@ footer p {
     margin: 15px;
   }
 
-  .detail-images img {
-    height: 130px;
+  .product-page-modal {
+    padding: 35px 18px 20px;
+  }
+
+  .detail-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .main-product-image {
+    height: 300px;
+  }
+
+  .detail-information h2 {
+    font-size: 22px;
+  }
+
+  .detail-price {
+    font-size: 24px;
   }
 
   .theme-btn,
   .admin-btn {
     width: 85px;
     height: 42px;
+  }
+}
+
+@media(max-width: 380px) {
+  .product-list {
+    grid-template-columns: 1fr;
+  }
+
+  .product-card > img {
+    height: 220px;
   }
 }
