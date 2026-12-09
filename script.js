@@ -5,23 +5,28 @@ const SUPABASE_URL = "https://vsangukeqikloygewahu.supabase.co";
 const SUPABASE_KEY = "sb_publishable_QbMUUIaGQdickwk50rhnxg_UWmYQG4o";
 
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
-
 const $ = id => document.getElementById(id);
 
 let products = [];
 let currentProduct = null;
 let isAdmin = false;
+let currentSession = null;
 
-const ADMIN_NAME = "ADMIN-YAHYO";
-const ADMIN_PASSWORD = "A9638686a";
 const STORAGE_BUCKET = "product-images";
 
-// XAVFSIZ MATN
+// MATNLARNI XAVFSIZ CHIQARISH
 function safe(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;",
-    '"': "&quot;", "'": "&#039;"
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
   })[c]);
+}
+
+function money(value) {
+  return Number(value || 0).toLocaleString("uz-UZ") + " so‘m";
 }
 
 function show(id) {
@@ -32,7 +37,24 @@ function hide(id) {
   $(id).style.display = "none";
 }
 
-// ADMIN TUGMASI
+// KUN / TUN REJIMI
+function setTheme(mode) {
+  const light = mode === "light";
+
+  document.body.classList.toggle("light-mode", light);
+  $("themeButton").textContent = light ? "🌙" : "☀️";
+
+  localStorage.setItem("vortex-theme", light ? "light" : "dark");
+}
+
+setTheme(localStorage.getItem("vortex-theme") || "dark");
+
+$("themeButton").addEventListener("click", () => {
+  const light = document.body.classList.contains("light-mode");
+  setTheme(light ? "dark" : "light");
+});
+
+// ADMIN OYNASI
 $("adminButton").addEventListener("click", () => {
   $("loginMessage").textContent = "";
   show("loginModal");
@@ -40,29 +62,60 @@ $("adminButton").addEventListener("click", () => {
 
 $("closeModal").addEventListener("click", () => hide("loginModal"));
 
-// ADMIN LOGIN
-$("loginForm").addEventListener("submit", e => {
+// ADMIN LOGIN — SUPABASE AUTH
+$("loginForm").addEventListener("submit", async e => {
   e.preventDefault();
 
-  const name = $("adminName").value.trim();
+  const email = $("adminName").value.trim();
   const password = $("adminPassword").value;
 
-  if (name === ADMIN_NAME && password === ADMIN_PASSWORD) {
-    isAdmin = true;
-    hide("loginModal");
-    $("adminPanel").style.display = "block";
-    $("adminPanel").scrollIntoView({ behavior: "smooth" });
-    loadAdminData();
-  } else {
-    $("loginMessage").textContent = "Admin nomi yoki parol noto‘g‘ri!";
+  $("loginMessage").textContent = "Tekshirilmoqda...";
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    $("loginMessage").textContent = "Email yoki parol noto‘g‘ri!";
+    console.error(error);
+    return;
   }
+
+  currentSession = data.session;
+  isAdmin = true;
+
+  hide("loginModal");
+  $("adminPanel").style.display = "block";
+  $("adminPanel").scrollIntoView({ behavior: "smooth" });
+
+  $("loginForm").reset();
+  await loadAdminData();
 });
 
 // ADMIN CHIQISH
-$("logoutButton").addEventListener("click", () => {
+$("logoutButton").addEventListener("click", async () => {
+  await supabase.auth.signOut();
+
   isAdmin = false;
+  currentSession = null;
   $("adminPanel").style.display = "none";
 });
+
+// SAHIFA OCHILGANDA ADMIN HOLATINI TEKSHIRISH
+async function checkAdminSession() {
+  const { data } = await supabase.auth.getSession();
+
+  currentSession = data.session;
+  isAdmin = !!currentSession;
+
+  if (isAdmin) {
+    $("adminPanel").style.display = "block";
+    await loadAdminData();
+  } else {
+    $("adminPanel").style.display = "none";
+  }
+}
 
 // MODALLAR
 $("closeProductModal").addEventListener("click", () => hide("productModal"));
@@ -72,14 +125,6 @@ window.addEventListener("click", e => {
   ["loginModal", "productModal", "orderModal"].forEach(id => {
     if (e.target === $(id)) hide(id);
   });
-});
-
-// TUN / KUN
-$("themeButton").addEventListener("click", () => {
-  document.body.classList.toggle("light-mode");
-
-  const light = document.body.classList.contains("light-mode");
-  $("themeButton").textContent = light ? "🌙" : "☀️";
 });
 
 // MAHSULOTLARNI YUKLASH
@@ -99,6 +144,7 @@ async function loadProducts() {
   renderProducts();
 }
 
+// MAHSULOTLAR RO‘YXATI
 function renderProducts() {
   $("productCount").textContent = products.length;
 
@@ -109,11 +155,17 @@ function renderProducts() {
 
   $("productList").innerHTML = products.map(p => `
     <article class="product-card">
-      <img src="${safe(p.image1 || "")}" alt="${safe(p.name)}">
+      <img
+        src="${safe(p.image1 || "")}"
+        alt="${safe(p.name)}"
+        loading="lazy"
+      >
+
       <div class="product-info">
         <h3>${safe(p.name)}</h3>
-        <p>${Number(p.price).toLocaleString("uz-UZ")} so‘m</p>
-        <button class="buy-button" data-detail="${safe(p.id)}">
+        <p>${money(p.price)}</p>
+
+        <button class="buy-button" type="button" data-detail="${safe(p.id)}">
           SOTIB OLISH
         </button>
       </div>
@@ -125,7 +177,7 @@ function renderProducts() {
   });
 }
 
-// MAHSULOT BATAFSIL
+// MAHSULOTNING BATAFSIL SAHIFASI
 function showProduct(id) {
   const p = products.find(x => String(x.id) === String(id));
   if (!p) return;
@@ -133,26 +185,68 @@ function showProduct(id) {
   currentProduct = p;
 
   const images = [p.image1, p.image2, p.image3].filter(Boolean);
+  const firstImage = images[0] || "";
 
   $("productDetailContent").innerHTML = `
-    <p class="tag">PRODUCT DETAILS</p>
-    <h2>${safe(p.name)}</h2>
+    <p class="tag">VORTEX STORE / MAHSULOT</p>
 
-    <div class="detail-images">
-      ${images.map(url => `
-        <img src="${safe(url)}" alt="${safe(p.name)}">
-      `).join("")}
+    <div class="detail-layout">
+      <div class="detail-gallery">
+        <img
+          id="mainProductImage"
+          class="main-product-image"
+          src="${safe(firstImage)}"
+          alt="${safe(p.name)}"
+        >
+
+        <div class="detail-thumbnails">
+          ${images.map((url, index) => `
+            <img
+              src="${safe(url)}"
+              alt="Mahsulot rasmi ${index + 1}"
+              class="${index === 0 ? "active" : ""}"
+              data-image="${index}"
+            >
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="detail-information">
+        <h2>${safe(p.name)}</h2>
+
+        <p class="detail-availability">MAVJUD</p>
+
+        <h3 class="detail-price">${money(p.price)}</h3>
+
+        <button id="detailBuyButton" type="button">
+          SOTIB OLISH
+        </button>
+
+        <div class="detail-advantages">
+          <h3>MAHSULOT AFZALLIKLARI</h3>
+          <p>${safe(p.advantages || "Ma'lumot mavjud emas.")}</p>
+        </div>
+      </div>
     </div>
-
-    <h3>${Number(p.price).toLocaleString("uz-UZ")} so‘m</h3>
-
-    <h3>MAHSULOT AFZALLIKLARI</h3>
-    <p>${safe(p.advantages || "Ma'lumot mavjud emas.")}</p>
-
-    <button id="detailBuyButton">SOTIB OLISH →</button>
   `;
 
+  // KICHIK RASMLARNI BOSISH
+  $("productDetailContent").querySelectorAll("[data-image]").forEach(img => {
+    img.addEventListener("click", () => {
+      const index = Number(img.dataset.image);
+
+      $("mainProductImage").src = images[index];
+
+      $("productDetailContent")
+        .querySelectorAll("[data-image]")
+        .forEach(item => item.classList.remove("active"));
+
+      img.classList.add("active");
+    });
+  });
+
   $("detailBuyButton").addEventListener("click", () => openOrder(p));
+
   show("productModal");
 }
 
@@ -161,8 +255,12 @@ function openOrder(p) {
   currentProduct = p;
 
   $("orderProductId").value = p.id;
-  $("orderProductInfo").textContent =
-    `${p.name} — ${Number(p.price).toLocaleString("uz-UZ")} so‘m`;
+  $("orderProductInfo").innerHTML = `
+    <h3>${safe(p.name)}</h3>
+    <p>${money(p.price)}</p>
+  `;
+
+  $("orderStatus").textContent = "";
 
   hide("productModal");
   show("orderModal");
@@ -188,7 +286,7 @@ $("orderForm").addEventListener("submit", async e => {
   const { error } = await supabase.from("orders").insert(order);
 
   if (error) {
-    $("orderStatus").textContent = "Xatolik: buyurtma yuborilmadi.";
+    $("orderStatus").textContent = "Buyurtma yuborilmadi. Qayta urinib ko‘ring.";
     console.error(error);
     return;
   }
@@ -196,6 +294,8 @@ $("orderForm").addEventListener("submit", async e => {
   $("orderStatus").textContent = "BUYURTMA MUVAFFAQIYATLI YUBORILDI!";
   $("orderForm").reset();
   currentProduct = null;
+
+  if (isAdmin) await loadAdminData();
 });
 
 // RASM YUKLASH
@@ -274,25 +374,35 @@ $("productForm").addEventListener("submit", async e => {
 async function loadAdminData() {
   if (!isAdmin) return;
 
+  // MAHSULOTLAR
   const { data: items, error: itemError } = await supabase
     .from("products")
     .select("*")
     .order("id", { ascending: false });
 
-  if (!itemError) {
+  if (itemError) {
+    $("adminProductList").textContent = "Mahsulotlarni yuklab bo‘lmadi.";
+  } else {
     $("adminProductList").innerHTML = (items || []).map(p => `
       <div class="admin-item">
         <strong>${safe(p.name)}</strong>
-        <span>${Number(p.price).toLocaleString("uz-UZ")} so‘m</span>
-        <button data-delete-product="${safe(p.id)}">O‘CHIRISH</button>
+        <span>${money(p.price)}</span>
+        <button type="button" data-delete-product="${safe(p.id)}">
+          O‘CHIRISH
+        </button>
       </div>
-    `).join("");
+    `).join("") || "Mahsulotlar yo‘q.";
+
+    $("adminProductList")
+      .querySelectorAll("[data-delete-product]")
+      .forEach(btn => {
+        btn.addEventListener("click", () => {
+          deleteProduct(btn.dataset.deleteProduct);
+        });
+      });
   }
 
-  $("adminProductList").querySelectorAll("[data-delete-product]").forEach(btn => {
-    btn.addEventListener("click", () => deleteProduct(btn.dataset.deleteProduct));
-  });
-
+  // BUYURTMALAR
   const { data: orders, error: orderError } = await supabase
     .from("orders")
     .select("*")
@@ -310,6 +420,7 @@ async function loadAdminData() {
       </div>
     `).join("") || "Buyurtmalar yo‘q.";
 
+  // SHIKOYATLAR
   const { data: complaints, error: complaintError } = await supabase
     .from("complaints")
     .select("*")
@@ -344,9 +455,11 @@ async function deleteProduct(id) {
   await loadAdminData();
 }
 
-// SHIKOYAT
+// SHIKOYAT YUBORISH
 $("complaintForm").addEventListener("submit", async e => {
   e.preventDefault();
+
+  $("complaintMessage").textContent = "Yuborilmoqda...";
 
   const { error } = await supabase.from("complaints").insert({
     name: $("complaintName").value.trim(),
@@ -370,7 +483,10 @@ async function loadChat() {
     .order("created_at", { ascending: true })
     .limit(100);
 
-  if (error) return;
+  if (error) {
+    console.error("Chat yuklash xatosi:", error);
+    return;
+  }
 
   $("chatMessages").innerHTML = (data || []).map(m => `
     <div class="chat-message">
@@ -382,8 +498,11 @@ async function loadChat() {
   $("chatMessages").scrollTop = $("chatMessages").scrollHeight;
 }
 
+// CHAT XABAR YUBORISH
 $("chatForm").addEventListener("submit", async e => {
   e.preventDefault();
+
+  $("chatStatus").textContent = "Yuborilmoqda...";
 
   const { error } = await supabase.from("messages").insert({
     name: $("chatName").value.trim(),
@@ -402,8 +521,10 @@ $("chatForm").addEventListener("submit", async e => {
 // BOSHLANG‘ICH YUKLASH
 loadProducts();
 loadChat();
+checkAdminSession();
 
 setInterval(loadChat, 5000);
+
 setInterval(() => {
   if (isAdmin) loadAdminData();
 }, 15000);
