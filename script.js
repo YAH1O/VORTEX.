@@ -555,3 +555,32 @@ setInterval(loadChat, 5000);
 setInterval(() => {
   if (isAdmin) loadAdminData();
 }, 15000);
+
+  // BUYURTMALAR
+  const { data: orders, error: orderError } = await supabase
+    .from("orders")
+    .select("*")
+    .order("id", { ascending: false });
+
+  $("adminOrderList").innerHTML = orderError
+    ? "Buyurtmalarni yuklab bo‘lmadi."
+    : (orders || []).map(o => `
+      <div class="admin-item">
+        <strong>${safe(o.product_name)}</strong>
+        <p>${safe(o.customer_name)}</p>
+        <p>${safe(o.address)}</p>
+        <p>${safe(o.phone)}</p>
+        <p>${safe(o.telegram)}</p>
+        <button type="button" data-delete-order="${safe(o.id)}">
+          🗑 O‘CHIRISH
+        </button>
+      </div>
+    `).join("") || "Buyurtmalar yo‘q.";
+
+  $("adminOrderList")
+    .querySelectorAll("[data-delete-order]")
+    .forEach(btn => {
+      btn.addEventListener("click", () => {
+        deleteOrder(btn.dataset.deleteOrder);
+      });
+    });
