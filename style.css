@@ -1,0 +1,260 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: #080808;
+  color: white;
+}
+
+header {
+  min-height: 75px;
+  padding: 15px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #252525;
+  background: #101010;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.logo span, .hero span { color: #888; }
+
+nav {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #aaa;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+nav a:hover { color: white; }
+
+button, .main-btn {
+  background: white;
+  color: black;
+  border: none;
+  padding: 13px 22px;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  transition: .2s;
+}
+
+button:hover, .main-btn:hover { background: #aaa; }
+
+.admin-btn { display: block; }
+
+.hero {
+  min-height: 480px;
+  padding: 110px 10%;
+  background: radial-gradient(circle at 75% 40%, #292929, #080808 55%);
+}
+
+.tag {
+  color: #999;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 8vw, 85px);
+  margin: 20px 0;
+  font-weight: 900;
+}
+
+.hero p { color: #aaa; margin-bottom: 30px; }
+
+.products, .complaint, .chat-section { padding: 65px 8%; }
+
+h2 { font-size: 28px; margin-bottom: 25px; }
+
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.product-card {
+  background: #151515;
+  padding: 15px;
+  border: 1px solid #292929;
+  min-width: 0;
+}
+
+.product-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: contain;
+  background: #202020;
+  margin-bottom: 8px;
+}
+
+.product-card h3 { margin: 12px 0 8px; }
+.product-card p { color: #aaa; }
+
+.complaint { background: #111; }
+
+form {
+  max-width: 550px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 15px;
+  background: #1c1c1c;
+  color: white;
+  border: 1px solid #333;
+  outline: none;
+  border-radius: 2px;
+}
+
+input:focus, textarea:focus { border-color: #888; }
+
+input[type="file"] { padding: 10px; }
+
+textarea { min-height: 120px; resize: vertical; }
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #000d;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 400px;
+  background: #151515;
+  padding: 35px;
+  position: relative;
+  border: 1px solid #333;
+}
+
+.modal-box h2 { margin: 15px 0 25px; }
+.modal-box label, .admin-panel label { font-size: 12px; color: #aaa; }
+
+.close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  padding: 5px 12px;
+  background: transparent;
+  color: white;
+  font-size: 25px;
+}
+
+#loginMessage, #complaintMessage, #productStatus, #chatStatus {
+  margin-top: 15px;
+  color: #ddd;
+  font-size: 13px;
+}
+
+.admin-panel {
+  display: none;
+  padding: 60px 8%;
+  background: #101010;
+  border-top: 1px solid #333;
+}
+
+.admin-panel h3 { margin: 35px 0 15px; }
+
+.logout { background: #333; color: white; }
+
+.admin-item {
+  padding: 15px;
+  background: #202020;
+  margin: 10px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.delete-btn { background: #8b2222; color: white; }
+
+.chat-section { background: #0c0c0c; }
+
+.muted { color: #999; margin: -12px 0 20px; }
+
+.chat-messages {
+  height: 320px;
+  overflow-y: auto;
+  background: #151515;
+  border: 1px solid #292929;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.chat-message {
+  padding: 10px;
+  border-bottom: 1px solid #292929;
+  overflow-wrap: anywhere;
+}
+
+.chat-message strong { color: #ddd; }
+.chat-message p { color: #bbb; margin-top: 5px; }
+
+.chat-form {
+  max-width: 700px;
+  display: grid;
+  grid-template-columns: 1fr 2fr auto;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  color: #777;
+  background: #101010;
+  border-top: 1px solid #252525;
+}
+
+@media (max-width: 700px) {
+  header {
+    padding: 18px 5%;
+    flex-wrap: wrap;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  nav a { font-size: 10px; }
+
+  .hero { padding: 85px 7%; }
+
+  .products, .complaint, .chat-section {
+    padding: 45px 6%;
+  }
+
+  .chat-form { display: flex; }
+  .admin-panel { padding: 40px 6%; }
+}
