@@ -77,7 +77,7 @@ $("loginForm").addEventListener("submit", async e => {
   });
 
   if (error) {
-    $("loginMessage").textContent = "Email yoki parol noto‘g‘ri!";
+    $("loginMessage").textContent = "Admin nomi yoki parol noto‘g‘ri!";
     console.error(error);
     return;
   }
