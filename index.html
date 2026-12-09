@@ -20,8 +20,8 @@
   </nav>
 
   <div class="header-actions">
-    <button id="themeButton" class="theme-btn">☀️</button>
-    <button id="adminButton" class="admin-btn">ADMIN</button>
+    <button id="themeButton" class="theme-btn" type="button">☀️</button>
+    <button id="adminButton" class="admin-btn" type="button">ADMIN</button>
   </div>
 </header>
 
@@ -39,28 +39,34 @@
         <p class="tag">OUR COLLECTION</p>
         <h2>MAHSULOTLAR</h2>
       </div>
+
       <div class="product-counter">
         <span id="productCount">0</span>
         <small>TA MAHSULOT</small>
       </div>
     </div>
+
     <div id="productList" class="product-list">
       Yuklanmoqda...
     </div>
   </section>
 
+  <!-- MAHSULOT BATAFSIL SAHIFASI -->
   <div id="productModal" class="modal">
-    <div class="modal-box">
-      <button class="close" id="closeProductModal">×</button>
-      <div id="productDetailContent"></div>
+    <div class="modal-box product-page-modal">
+      <button class="close" id="closeProductModal" type="button">×</button>
+      <div id="productDetailContent" class="product-detail-content"></div>
     </div>
   </div>
 
+  <!-- BUYURTMA SAHIFASI -->
   <div id="orderModal" class="modal">
-    <div class="modal-box">
-      <button class="close" id="closeOrderModal">×</button>
+    <div class="modal-box order-page-modal">
+      <button class="close" id="closeOrderModal" type="button">×</button>
+
       <p class="tag">VORTEX STORE</p>
-      <h2>BUYURTMA</h2>
+      <h2>BUYURTMA BERISH</h2>
+
       <div id="orderProductInfo"></div>
 
       <form id="orderForm">
@@ -80,59 +86,76 @@
 
         <button type="submit">BUYURTMANI YUBORISH →</button>
       </form>
+
       <p id="orderStatus"></p>
     </div>
   </div>
 
+  <!-- SHIKOYAT -->
   <section class="complaint" id="complaint">
     <p class="tag">CUSTOMER SUPPORT</p>
     <h2>SHIKOYAT YUBORISH</h2>
+
     <form id="complaintForm">
       <input id="complaintName" placeholder="Ismingiz" required>
       <textarea id="complaintText" placeholder="Shikoyatingiz..." required></textarea>
       <button type="submit">YUBORISH →</button>
     </form>
+
     <p id="complaintMessage"></p>
   </section>
 
+  <!-- LIVE CHAT -->
   <section class="chat-section" id="chat">
     <p class="tag">COMMUNITY</p>
     <h2>VORTEX LIVE CHAT</h2>
+
     <div id="chatMessages" class="chat-messages"></div>
+
     <form id="chatForm" class="chat-form">
       <input id="chatName" placeholder="Ismingiz" required>
       <input id="chatText" placeholder="Xabaringiz..." required>
       <button type="submit">YUBORISH</button>
     </form>
+
     <p id="chatStatus"></p>
   </section>
 
+  <!-- ADMIN LOGIN -->
   <div id="loginModal" class="modal">
     <div class="modal-box">
-      <button id="closeModal" class="close">×</button>
+      <button id="closeModal" class="close" type="button">×</button>
+
       <p class="tag">VORTEX CONTROL PANEL</p>
       <h2>ADMIN LOGIN</h2>
+
       <form id="loginForm">
         <label>ADMIN NOMI</label>
         <input id="adminName" required placeholder="Admin nomi">
+
         <label>PAROL</label>
         <input id="adminPassword" type="password" required placeholder="Parol">
+
         <button type="submit">KIRISH →</button>
       </form>
+
       <p id="loginMessage"></p>
     </div>
   </div>
 
+  <!-- ADMIN PANEL -->
   <section id="adminPanel" class="admin-panel">
     <div class="admin-heading">
       <div>
         <p class="tag">VORTEX MANAGEMENT</p>
         <h2>ADMIN PANEL</h2>
       </div>
-      <button id="logoutButton" class="logout">CHIQISH</button>
+
+      <button id="logoutButton" class="logout" type="button">CHIQISH</button>
     </div>
 
     <h3>MAHSULOT QO‘SHISH</h3>
+
     <form id="productForm">
       <label>MAHSULOT NOMI</label>
       <input id="productName" required placeholder="Mahsulot nomi">
@@ -154,6 +177,7 @@
 
       <button type="submit">MAHSULOT QO‘SHISH →</button>
     </form>
+
     <p id="productStatus"></p>
 
     <h3>MAHSULOTLAR</h3>
