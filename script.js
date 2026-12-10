@@ -7,6 +7,26 @@ const SUPABASE_KEY = "sb_publishable_QbMUUIaGQdickwk50rhnxg_UWmYQG4o";
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 
+function requireElements(ids) {
+  const missing = ids.filter(id => !$(id));
+  if (missing.length) {
+    console.warn("VORTEX: HTML ichida topilmadi:", missing.join(", "));
+  }
+}
+
+requireElements([
+  "themeButton", "adminButton", "closeModal", "loginForm", "adminName",
+  "adminPassword", "loginMessage", "logoutButton", "adminPanel",
+  "closeProductModal", "closeOrderModal", "productList", "productCount",
+  "productDetailContent", "orderForm", "orderProductId", "orderProductInfo",
+  "orderStatus", "orderName", "orderAddress", "orderPhone", "orderTelegram",
+  "productForm", "productImage1", "productImage2", "productImage3",
+  "productName", "productPrice", "productAdvantages", "productStatus",
+  "adminProductList", "adminOrderList", "complaintList", "complaintForm",
+  "complaintName", "complaintText", "complaintMessage", "chatMessages",
+  "chatForm", "chatName", "chatText", "chatStatus"
+]);
+
 let products = [];
 let currentProduct = null;
 let isAdmin = false;
@@ -30,11 +50,13 @@ function money(value) {
 }
 
 function show(id) {
-  $(id).style.display = "flex";
+  const el = $(id);
+  if (el) el.style.display = "flex";
 }
 
 function hide(id) {
-  $(id).style.display = "none";
+  const el = $(id);
+  if (el) el.style.display = "none";
 }
 
 // KUN / TUN REJIMI
@@ -42,28 +64,29 @@ function setTheme(mode) {
   const light = mode === "light";
 
   document.body.classList.toggle("light-mode", light);
-  $("themeButton").textContent = light ? "🌙" : "☀️";
+  const themeButton = $("themeButton");
+  if (themeButton) themeButton.textContent = light ? "🌙" : "☀️";
 
   localStorage.setItem("vortex-theme", light ? "light" : "dark");
 }
 
 setTheme(localStorage.getItem("vortex-theme") || "dark");
 
-$("themeButton").addEventListener("click", () => {
+$("themeButton")?.addEventListener("click", () => {
   const light = document.body.classList.contains("light-mode");
   setTheme(light ? "dark" : "light");
 });
 
 // ADMIN OYNASI
-$("adminButton").addEventListener("click", () => {
+$("adminButton")?.addEventListener("click", () => {
   $("loginMessage").textContent = "";
   show("loginModal");
 });
 
-$("closeModal").addEventListener("click", () => hide("loginModal"));
+$("closeModal")?.addEventListener("click", () => hide("loginModal"));
 
 // ADMIN LOGIN
-$("loginForm").addEventListener("submit", async e => {
+$("loginForm")?.addEventListener("submit", async e => {
   e.preventDefault();
 
   const email = $("adminName").value.trim();
@@ -94,7 +117,7 @@ $("loginForm").addEventListener("submit", async e => {
 });
 
 // ADMIN CHIQISH
-$("logoutButton").addEventListener("click", async () => {
+$("logoutButton")?.addEventListener("click", async () => {
   await supabase.auth.signOut();
 
   isAdmin = false;
@@ -118,8 +141,8 @@ async function checkAdminSession() {
 }
 
 // MODALLAR
-$("closeProductModal").addEventListener("click", () => hide("productModal"));
-$("closeOrderModal").addEventListener("click", () => hide("orderModal"));
+$("closeProductModal")?.addEventListener("click", () => hide("productModal"));
+$("closeOrderModal")?.addEventListener("click", () => hide("orderModal"));
 
 window.addEventListener("click", e => {
   ["loginModal", "productModal", "orderModal"].forEach(id => {
@@ -242,7 +265,7 @@ function showProduct(id) {
     });
   });
 
-  $("detailBuyButton").addEventListener("click", () => openOrder(p));
+  $("detailBuyButton")?.addEventListener("click", () => openOrder(p));
 
   show("productModal");
 }
@@ -264,7 +287,7 @@ function openOrder(p) {
 }
 
 // BUYURTMA YUBORISH — NARXNI BAZADAN OLISH
-$("orderForm").addEventListener("submit", async e => {
+$("orderForm")?.addEventListener("submit", async e => {
   e.preventDefault();
 
   if (!currentProduct || !currentProduct.id) {
@@ -360,7 +383,7 @@ async function uploadImage(file) {
 }
 
 // ADMIN MAHSULOT QO‘SHISH
-$("productForm").addEventListener("submit", async e => {
+$("productForm")?.addEventListener("submit", async e => {
   e.preventDefault();
 
   if (!isAdmin) return;
@@ -521,7 +544,7 @@ async function deleteOrder(id) {
 }
 
 // SHIKOYAT YUBORISH
-$("complaintForm").addEventListener("submit", async e => {
+$("complaintForm")?.addEventListener("submit", async e => {
   e.preventDefault();
 
   $("complaintMessage").textContent = "Yuborilmoqda...";
@@ -564,7 +587,7 @@ async function loadChat() {
 }
 
 // CHAT XABAR YUBORISH
-$("chatForm").addEventListener("submit", async e => {
+$("chatForm")?.addEventListener("submit", async e => {
   e.preventDefault();
 
   $("chatStatus").textContent = "Yuborilmoqda...";
@@ -593,3 +616,4 @@ setInterval(loadChat, 5000);
 setInterval(() => {
   if (isAdmin) loadAdminData();
 }, 15000);
+
