@@ -269,14 +269,17 @@ $("orderForm").addEventListener("submit", async e => {
 
   if (!currentProduct) return;
 
-  const order = {
-    product_id: currentProduct.id,
-    product_name: currentProduct.name,
-    customer_name: $("orderName").value.trim(),
-    address: $("orderAddress").value.trim(),
-    phone: $("orderPhone").value.trim(),
-    telegram: $("orderTelegram").value.trim()
-  };
+
+const order = {
+  product_id: currentProduct.id,
+  product_name: currentProduct.name,
+  product_price: Number(currentProduct.price),
+  customer_name: $("orderName").value.trim(),
+  address: $("orderAddress").value.trim(),
+  phone: $("orderPhone").value.trim(),
+  telegram: $("orderTelegram").value.trim()
+};
+
 
   $("orderStatus").textContent = "Yuborilmoqda...";
 
