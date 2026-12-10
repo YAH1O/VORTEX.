@@ -64,6 +64,7 @@ function setTheme(mode) {
   const light = mode === "light";
 
   document.body.classList.toggle("light-mode", light);
+
   const themeButton = $("themeButton");
   if (themeButton) themeButton.textContent = light ? "🌙" : "☀️";
 
@@ -286,7 +287,7 @@ function openOrder(p) {
   show("orderModal");
 }
 
-// BUYURTMA YUBORISH — NARXNI BAZADAN OLISH
+// BUYURTMA YUBORISH
 $("orderForm")?.addEventListener("submit", async e => {
   e.preventDefault();
 
@@ -309,9 +310,7 @@ $("orderForm")?.addEventListener("submit", async e => {
     const productPrice = Number(product?.price);
 
     if (!Number.isFinite(productPrice) || productPrice <= 0) {
-      throw new Error(
-        "Mahsulot narxi bazada topilmadi. Admin paneldan narxini tekshiring."
-      );
+      throw new Error("Mahsulot narxi bazada topilmadi. Admin paneldan narxini tekshiring.");
     }
 
     const order = {
@@ -332,8 +331,7 @@ $("orderForm")?.addEventListener("submit", async e => {
 
     if (error) throw error;
 
-    $("orderStatus").textContent =
-      "BUYURTMA MUVAFFAQIYATLI YUBORILDI!";
+    $("orderStatus").textContent = "BUYURTMA MUVAFFAQIYATLI YUBORILDI!";
 
     $("orderForm").reset();
     currentProduct = null;
@@ -437,8 +435,7 @@ async function loadAdminData() {
     .order("id", { ascending: false });
 
   if (itemError) {
-    $("adminProductList").textContent =
-      "Mahsulotlarni yuklab bo‘lmadi.";
+    $("adminProductList").textContent = "Mahsulotlarni yuklab bo‘lmadi.";
   } else {
     $("adminProductList").innerHTML = (items || []).map(p => `
       <div class="admin-item">
@@ -466,7 +463,7 @@ async function loadAdminData() {
     .order("id", { ascending: false });
 
   $("adminOrderList").innerHTML = orderError
-    ? "Buyurtmalarni yuklab bo‘lmadi."
+    ? "Buyurtmalarni yuklab bo‘lmadi: " + safe(orderError.message)
     : (orders || []).map(o => `
       <div class="admin-item">
         <strong>${safe(o.product_name)}</strong>
@@ -495,25 +492,37 @@ async function loadAdminData() {
     .select("*")
     .order("id", { ascending: false });
 
-  $("complaintList").innerHTML = complaintError
-    ? "Shikoyatlarni yuklab bo‘lmadi: " + safe(complaintError.message)
-    : `
-      <button type="button" id="deleteAllComplaints"
-        style="margin-bottom:15px; cursor:pointer;">
-        🗑 BARCHA SHIKOYATLARNI O‘CHIRISH
-      </button>
-      ${(complaints || []).map(c => `
-        <div class="admin-item">
-          <strong>${safe(c.name)}</strong>
-          <p>${safe(c.message)}</p>
-        </div>
-      `).join("") || "Shikoyatlar yo‘q."}
-    `;
+  // TUGMA HAR DOIM KO‘RINADI
+  $("complaintList").innerHTML = `
+    <button
+      type="button"
+      id="deleteAllComplaints"
+      style="margin-bottom:15px; padding:12px 18px; cursor:pointer;"
+    >
+      🗑 BARCHA SHIKOYATLARNI O‘CHIRISH
+    </button>
 
+    ${
+      complaintError
+        ? `<p>Shikoyatlarni yuklash xatosi: ${safe(complaintError.message)}</p>`
+        : (complaints || []).map(c => `
+            <div class="admin-item">
+              <strong>${safe(c.name)}</strong>
+              <p>${safe(c.message)}</p>
+            </div>
+          `).join("") || "<p>Shikoyatlar yo‘q.</p>"
+    }
+  `;
+
+  // BARCHA SHIKOYATLARNI O‘CHIRISH
   $("deleteAllComplaints")?.addEventListener("click", async () => {
     if (!isAdmin) return;
 
     if (!confirm("BARCHA SHIKOYATLAR O‘CHIRILSINMI?")) return;
+
+    const button = $("deleteAllComplaints");
+    button.disabled = true;
+    button.textContent = "O‘CHIRILMOQDA...";
 
     const { error } = await supabase
       .from("complaints")
@@ -521,15 +530,16 @@ async function loadAdminData() {
       .not("id", "is", null);
 
     if (error) {
-      alert("O‘chirish xatosi: " + error.message);
+      alert("Shikoyatlarni o‘chirish xatosi: " + error.message);
+      console.error("COMPLAINT DELETE ERROR:", error);
+      await loadAdminData();
       return;
     }
 
     alert("Barcha shikoyatlar o‘chirildi!");
     await loadAdminData();
   });
-
-} // MUHIM: loadAdminData() funksiyasi shu yerda yopiladi
+}
 
 // MAHSULOT O‘CHIRISH
 async function deleteProduct(id) {
@@ -541,7 +551,7 @@ async function deleteProduct(id) {
     .eq("id", id);
 
   if (error) {
-    alert("O‘chirishda xatolik!");
+    alert("O‘chirishda xatolik: " + error.message);
     console.error(error);
     return;
   }
@@ -581,7 +591,7 @@ $("complaintForm")?.addEventListener("submit", async e => {
   });
 
   $("complaintMessage").textContent =
-    error ? "Shikoyat yuborilmadi!" : "Shikoyat yuborildi!";
+    error ? "Shikoyat yuborilmadi: " + error.message : "Shikoyat yuborildi!";
 
   if (!error) {
     $("complaintForm").reset();
@@ -624,7 +634,7 @@ $("chatForm")?.addEventListener("submit", async e => {
   });
 
   $("chatStatus").textContent =
-    error ? "Xabar yuborilmadi!" : "Xabar yuborildi!";
+    error ? "Xabar yuborilmadi: " + error.message : "Xabar yuborildi!";
 
   if (!error) {
     $("chatText").value = "";
