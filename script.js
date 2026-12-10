@@ -283,10 +283,18 @@ $("orderForm").addEventListener("submit", async e => {
   const { error } = await supabase.from("orders").insert(order);
 
   if (error) {
-    $("orderStatus").textContent = "Buyurtma yuborilmadi. Qayta urinib ko‘ring.";
-    console.error(error);
-    return;
-  }
+  const msg = [
+    error.message,
+    error.details,
+    error.hint,
+    error.code
+  ].filter(Boolean).join(" | ");
+
+  $("orderStatus").textContent = "XATOLIK: " + msg;
+  alert("BUYURTMA XATOSI: " + msg);
+  console.error("ORDER ERROR:", error);
+  return;
+}
 
   $("orderStatus").textContent = "BUYURTMA MUVAFFAQIYATLI YUBORILDI!";
   $("orderForm").reset();
