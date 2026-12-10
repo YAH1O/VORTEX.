@@ -496,14 +496,40 @@ async function loadAdminData() {
     .order("id", { ascending: false });
 
   $("complaintList").innerHTML = complaintError
-    ? "Shikoyatlarni yuklab bo‘lmadi."
-    : (complaints || []).map(c => `
-      <div class="admin-item">
-        <strong>${safe(c.name)}</strong>
-        <p>${safe(c.message)}</p>
-      </div>
-    `).join("") || "Shikoyatlar yo‘q.";
-}
+    ? "Shikoyatlarni yuklab bo‘lmadi: " + safe(complaintError.message)
+    : `
+      <button type="button" id="deleteAllComplaints"
+        style="margin-bottom:15px; cursor:pointer;">
+        🗑 BARCHA SHIKOYATLARNI O‘CHIRISH
+      </button>
+      ${(complaints || []).map(c => `
+        <div class="admin-item">
+          <strong>${safe(c.name)}</strong>
+          <p>${safe(c.message)}</p>
+        </div>
+      `).join("") || "Shikoyatlar yo‘q."}
+    `;
+
+  $("deleteAllComplaints")?.addEventListener("click", async () => {
+    if (!isAdmin) return;
+
+    if (!confirm("BARCHA SHIKOYATLAR O‘CHIRILSINMI?")) return;
+
+    const { error } = await supabase
+      .from("complaints")
+      .delete()
+      .not("id", "is", null);
+
+    if (error) {
+      alert("O‘chirish xatosi: " + error.message);
+      return;
+    }
+
+    alert("Barcha shikoyatlar o‘chirildi!");
+    await loadAdminData();
+  });
+
+} // MUHIM: loadAdminData() funksiyasi shu yerda yopiladi
 
 // MAHSULOT O‘CHIRISH
 async function deleteProduct(id) {
@@ -616,4 +642,3 @@ setInterval(loadChat, 5000);
 setInterval(() => {
   if (isAdmin) loadAdminData();
 }, 15000);
-
