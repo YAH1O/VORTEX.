@@ -499,7 +499,7 @@ async function loadAdminData() {
       id="deleteAllComplaints"
       style="margin-bottom:15px; padding:12px 18px; cursor:pointer;"
     >
-      🗑 BARCHA SHIKOYATLARNI O‘CHIRISH
+      🗑 SHIKOYATLARNI O‘CHIRISH
     </button>
 
     ${
