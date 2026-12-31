@@ -230,4 +230,669 @@ a {
 
 .product-info {
   padding: 20px;
-  display:
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.product-info h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+  line-height: 1.4;
+  min-height: 48px;
+}
+
+.product-info p {
+  color: var(--muted);
+  margin-bottom: 18px;
+  font-weight: bold;
+  margin-top: auto;
+}
+
+.buy-button,
+.modal-box form button,
+.complaint form button,
+.chat-form button,
+#detailBuyButton {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  background: #ffffff;
+  color: #000000;
+  font-weight: 900;
+  font-size: 12px;
+  border-radius: 3px;
+}
+
+button:hover {
+  opacity: .8;
+}
+
+/* MODALLAR */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.85);
+  z-index: 9999;
+  padding: 20px;
+  overflow-y: auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 35px;
+  border-radius: 8px;
+  position: relative;
+  margin: auto;
+}
+
+.modal-box h2 {
+  font-size: 24px;
+  margin-bottom: 25px;
+}
+
+.close {
+  position: absolute;
+  right: 18px;
+  top: 12px;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 30px;
+}
+
+.modal-box form,
+.complaint form,
+.admin-panel form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-box label,
+.admin-panel label {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.modal-box input,
+.complaint input,
+.complaint textarea,
+.chat-form input,
+.admin-panel input,
+.admin-panel textarea {
+  width: 100%;
+  background: var(--input);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 14px;
+  border-radius: 4px;
+  outline: none;
+}
+
+.modal-box input:focus,
+.admin-panel input:focus,
+.complaint textarea:focus {
+  border-color: #888888;
+}
+
+/* UPG USLUBIDAGI MAHSULOT SAHIFASI */
+.product-page-modal {
+  max-width: 1050px;
+  padding: 40px;
+}
+
+.product-detail-content {
+  padding-top: 10px;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 35px;
+  align-items: start;
+}
+
+.detail-gallery {
+  min-width: 0;
+}
+
+.main-product-image {
+  width: 100%;
+  height: 430px;
+  object-fit: contain;
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 15px;
+}
+
+.detail-thumbnails {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.detail-thumbnails img {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+  padding: 5px;
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.detail-thumbnails img.active {
+  border: 2px solid var(--text);
+}
+
+.detail-information h2 {
+  font-size: 27px;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.detail-availability {
+  display: inline-block;
+  color: #4b9b63;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.detail-price {
+  font-size: 28px;
+  margin-bottom: 25px;
+}
+
+.detail-information #detailBuyButton {
+  max-width: 320px;
+  padding: 17px;
+  margin-bottom: 30px;
+}
+
+.detail-advantages {
+  border-top: 1px solid var(--border);
+  padding-top: 25px;
+  line-height: 1.7;
+}
+
+.detail-advantages h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.detail-advantages p {
+  color: var(--muted);
+  white-space: pre-line;
+}
+
+#orderProductInfo {
+  padding: 15px;
+  margin-bottom: 20px;
+  background: var(--input);
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+#orderProductInfo p {
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+/* SHIKOYAT */
+.complaint {
+  border-top: 1px solid var(--border);
+}
+
+.complaint h2,
+.chat-section h2 {
+  margin-bottom: 25px;
+}
+
+.complaint form {
+  max-width: 600px;
+}
+
+.complaint textarea,
+.admin-panel textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* LIVE CHAT */
+.chat-section {
+  border-top: 1px solid var(--border);
+}
+
+.chat-messages {
+  height: 300px;
+  overflow-y: auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+.chat-message {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.chat-message strong {
+  font-size: 13px;
+}
+
+.chat-message p {
+  margin-top: 5px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.chat-form {
+  display: grid;
+  grid-template-columns: 1fr 2fr auto;
+  gap: 10px;
+}
+
+.chat-form button {
+  width: auto;
+}
+
+/* ADMIN PANEL */
+.admin-panel {
+  display: none;
+  padding: 50px 7%;
+  max-width: 1100px;
+  margin: 30px auto;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.admin-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-panel h3 {
+  font-size: 17px;
+  margin: 40px 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-panel form {
+  max-width: 650px;
+}
+
+.logout {
+  padding: 12px 20px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.admin-item {
+  padding: 15px;
+  margin: 10px 0;
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+
+.admin-item p,
+.admin-item span {
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.admin-item button {
+  display: block;
+  padding: 10px 15px;
+  margin-top: 12px;
+  background: #ffffff;
+  color: #000000;
+  border: none;
+  font-weight: bold;
+}
+
+/* FOOTER */
+footer {
+  padding: 45px 7%;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  background: var(--header);
+  color: var(--text);
+}
+
+footer p {
+  margin-top: 15px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+#loginMessage,
+#orderStatus,
+#productStatus,
+#complaintMessage,
+#chatStatus {
+  color: var(--muted);
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+/* TELEFON VA PLANShet */
+@media(max-width: 750px) {
+  .header {
+    flex-wrap: wrap;
+    padding: 15px 5%;
+  }
+
+  .header nav {
+    width: 100%;
+    overflow-x: auto;
+    order: 3;
+    padding: 10px 0;
+    gap: 18px;
+  }
+
+  .header nav a {
+    white-space: nowrap;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .hero {
+    min-height: 400px;
+    padding: 80px 7%;
+  }
+
+  .products,
+  .complaint,
+  .chat-section {
+    padding: 55px 5%;
+  }
+
+  .section-heading h2 {
+    font-size: 23px;
+  }
+
+  .product-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .product-card > img {
+    height: 160px;
+  }
+
+  .product-info {
+    padding: 12px;
+  }
+
+  .product-info h3 {
+    font-size: 14px;
+  }
+
+  .product-info p {
+    font-size: 12px;
+  }
+
+  .buy-button {
+    padding: 12px 5px;
+    font-size: 10px;
+  }
+
+  .chat-form {
+    grid-template-columns: 1fr;
+  }
+
+  .chat-form button {
+    width: 100%;
+  }
+
+  .modal-box {
+    padding: 25px 18px;
+  }
+
+  .admin-panel {
+    padding: 30px 5%;
+    margin: 15px;
+  }
+
+  .product-page-modal {
+    padding: 35px 18px 20px;
+  }
+
+  .detail-layout {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .main-product-image {
+    height: 300px;
+  }
+
+  .detail-information h2 {
+    font-size: 22px;
+  }
+
+  .detail-price {
+    font-size: 24px;
+  }
+
+  .theme-btn,
+  .admin-btn {
+    width: 85px;
+    height: 42px;
+  }
+}
+
+@media(max-width: 380px) {
+  .product-list {
+    grid-template-columns: 1fr;
+  }
+
+  .product-card > img {
+    height: 220px;
+  }
+}
+#productModal {
+  align-items: flex-start !important;
+  overflow-y: auto !important;
+  padding-top: 35px !important;
+  padding-bottom: 35px !important;
+}
+
+#productModal .modal-content {
+  margin-top: 20px !important;
+  margin-bottom: 30px !important;
+}
+
+/* ===== YANGI FUNKSIYALAR ===== */
+[hidden] { display: none !important; }
+
+/* Premium fon */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+body.light-mode::before { filter: invert(1); }
+
+.hero { position: relative; overflow: hidden; isolation: isolate; }
+
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 420px;
+  height: 420px;
+  right: 5%;
+  top: 10%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(160,160,160,.18), transparent 70%);
+  animation: glow 7s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.hero > * { animation: rise .6s ease both; }
+.product-card { animation: rise .45s ease backwards; }
+
+@keyframes glow {
+  from { transform: scale(.85); opacity: .6; }
+  to { transform: scale(1.15); opacity: 1; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+.main-btn,
+.buy-button,
+#detailBuyButton,
+.account-btn {
+  transition: transform .2s, box-shadow .2s, opacity .2s;
+}
+
+@media (hover: hover) {
+  .main-btn:hover,
+  .buy-button:hover,
+  #detailBuyButton:enabled:hover,
+  .account-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(128,128,128,.3);
+  }
+
+  .product-card:hover { box-shadow: 0 14px 30px rgba(0,0,0,.35); }
+  .product-card > img { transition: transform .3s; }
+  .product-card:hover > img { transform: scale(1.03); }
+}
+
+/* Kabinet */
+.account-btn {
+  height: 42px;
+  padding: 0 14px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+#accountStatus { margin-top: 12px; font-size: 13px; }
+.account-note { margin-top: 10px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+#accountCabinet h3 { font-size: 15px; margin: 25px 0 10px; }
+#accountCabinet .logout { margin-top: 20px; width: 100%; }
+
+.history-item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.history-item p { margin-top: 6px; color: var(--muted); font-size: 13px; }
+
+/* Chegirma va ombor */
+.old-price { opacity: .6; font-weight: normal; font-size: .8em; }
+
+.discount-badge {
+  display: inline-block;
+  padding: 2px 6px;
+  background: var(--text);
+  color: var(--bg);
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.product-info p { line-height: 1.6; margin-bottom: 8px; }
+.stock-label { font-size: 11px; font-weight: bold; color: var(--muted); margin-bottom: 14px; }
+.sold-out > img { filter: grayscale(1); opacity: .5; }
+.sold-out .stock-label { color: var(--text); }
+.detail-availability.out { color: var(--muted); }
+#detailBuyButton:disabled { opacity: .4; cursor: not-allowed; }
+
+/* 360° */
+.spin-viewer {
+  position: relative;
+  height: 430px;
+  background: var(--input);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.spin-viewer:active { cursor: grabbing; }
+.spin-viewer img { width: 100%; height: 100%; object-fit: contain; padding: 15px; pointer-events: none; }
+
+.spin-viewer span {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.spin-button {
+  width: 85px;
+  height: 85px;
+  background: var(--input);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-weight: 900;
+}
+
+/* Admin: ombor va chegirma */
+.admin-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; max-width: 450px; }
+.admin-fields input, .admin-360 input { margin-top: 6px; }
+.admin-360 { display: block; margin-top: 18px; max-width: 450px; }
+.admin-item button:disabled { opacity: .5; }
+
+@media(max-width: 750px) {
+  .header { gap: 10px; }
+  .header-actions { gap: 6px; }
+  .header-actions .theme-btn { width: 42px; }
+  .header-actions .admin-btn { width: 62px; }
+  .account-btn { padding: 0 9px; font-size: 11px; }
+  .account-btn .wide { display: none; }
+  .spin-viewer { height: 300px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
