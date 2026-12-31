@@ -21,6 +21,7 @@
 
   <div class="header-actions">
     <button id="themeButton" class="theme-btn" type="button">☀️</button>
+    <button id="accountButton" class="account-btn" type="button"><span class="wide">SHAXSIY&nbsp;</span>KABINET</button>
     <button id="adminButton" class="admin-btn" type="button">ADMIN</button>
   </div>
 </header>
@@ -88,6 +89,34 @@
       </form>
 
       <p id="orderStatus"></p>
+    </div>
+  </div>
+
+  <!-- SHAXSIY KABINET -->
+  <div id="accountModal" class="modal">
+    <div class="modal-box">
+      <button class="close" id="closeAccountModal" type="button">×</button>
+      <p class="tag">VORTEX STORE</p>
+      <h2>SHAXSIY KABINET</h2>
+
+      <form id="accountForm">
+        <label for="accountName">ISM</label>
+        <input id="accountName" required maxlength="100" placeholder="Ismingiz" autocomplete="name">
+
+        <label for="accountPhone">TELEFON RAQAM</label>
+        <input id="accountPhone" required type="tel" maxlength="20" placeholder="+998" autocomplete="tel">
+
+        <button id="accountSubmit" type="submit">KIRISH →</button>
+      </form>
+
+      <p id="accountStatus" role="status"></p>
+      <p class="account-note">Ma’lumotlar va buyurtmalar tarixi faqat shu qurilmada saqlanadi.</p>
+
+      <div id="accountCabinet" hidden>
+        <h3>BUYURTMALAR TARIXI</h3>
+        <div id="orderHistory"></div>
+        <button id="accountLogout" class="logout" type="button">CHIQISH</button>
+      </div>
     </div>
   </div>
 
@@ -175,6 +204,15 @@
       <label>3-RASM</label>
       <input id="productImage3" type="file" accept="image/*">
 
+      <label for="productStock">OMBORDAGI SONI (bo‘sh qolsa, hisoblanmaydi)</label>
+      <input id="productStock" type="number" min="0" step="1" placeholder="Masalan: 10">
+
+      <label for="productDiscount">CHEGIRMA (%)</label>
+      <input id="productDiscount" type="number" min="0" max="99" step="1" placeholder="0">
+
+      <label for="productImages360">360° RASMLAR (ketma-ket, 2–72 ta)</label>
+      <input id="productImages360" type="file" accept="image/*" multiple>
+
       <button type="submit">MAHSULOT QO‘SHISH →</button>
     </form>
 
@@ -193,7 +231,7 @@
 
 <footer>
   <div class="logo">VORTEX<span>.</span></div>
-  <p>© 2026 VORTEX STORE</p>
+  <p>© 2026 Asoschi : Yahyo Bekmirzayev</p>
 </footer>
 
 <script type="module" src="script.js"></script>
