@@ -1004,4 +1004,16 @@ $("accountLogout")?.addEventListener("click", () => {
   localStorage.removeItem(PROFILE_KEY);
   $("orderForm").reset();
   renderAccount();
-  $("accountStatus").textContent = "Kabinetdan
+  $("accountStatus").textContent = "Kabinetdan chiqdingiz.";
+});
+
+// BOSHLANG‘ICH YUKLASH
+loadProducts();
+loadChat();
+checkAdminSession();
+
+setInterval(loadChat, 5000);
+
+setInterval(() => {
+  if (isAdmin) loadAdminData();
+}, 15000);
