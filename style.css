@@ -1,239 +1,233 @@
-<!DOCTYPE html>
-<html lang="uz">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>VORTEX STORE</title>
-  <meta name="google-site-verification" content="jfuhQN7QpHz8BUl2TvYqnNNfawgSCx0jR47bkvzKTAw" />
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-<header class="header">
-  <a href="#home" class="logo">VORTEX<span>.</span></a>
+:root {
+  --bg: #080808;
+  --card: #111111;
+  --text: #ffffff;
+  --muted: #999999;
+  --border: #292929;
+  --input: #171717;
+  --header: #000000;
+}
 
-  <nav>
-    <a href="#home">BOSH SAHIFA</a>
-    <a href="#products">MAHSULOTLAR</a>
-    <a href="#complaint">SHIKOYAT</a>
-    <a href="#chat">LIVE CHAT</a>
-  </nav>
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background .3s, color .3s;
+}
 
-  <div class="header-actions">
-    <button id="themeButton" class="theme-btn" type="button">☀️</button>
-    <button id="accountButton" class="account-btn" type="button"><span class="wide">SHAXSIY&nbsp;</span>KABINET</button>
-    <button id="adminButton" class="admin-btn" type="button">ADMIN</button>
-  </div>
-</header>
+body.light-mode {
+  --bg: #f5f5f5;
+  --card: #ffffff;
+  --text: #111111;
+  --muted: #666666;
+  --border: #dddddd;
+  --input: #eeeeee;
+  --header: #ffffff;
+}
 
-<main>
-  <section class="hero" id="home">
-    <p class="tag">WELCOME TO VORTEX STORE</p>
-    <h1>LEVEL UP<br><span>YOUR GAME.</span></h1>
-    <p>Eng yaxshi mahsulotlar bir joyda.</p>
-    <a href="#products" class="main-btn">XARID QILISH →</a>
-  </section>
+button, input, textarea {
+  font-family: inherit;
+}
 
-  <section class="products" id="products">
-    <div class="section-heading">
-      <div>
-        <p class="tag">OUR COLLECTION</p>
-        <h2>MAHSULOTLAR</h2>
-      </div>
+button, a {
+  cursor: pointer;
+}
 
-      <div class="product-counter">
-        <span id="productCount">0</span>
-        <small>TA MAHSULOT</small>
-      </div>
-    </div>
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
-    <div id="productList" class="product-list">
-      Yuklanmoqda...
-    </div>
-  </section>
+.header {
+  min-height: 75px;
+  padding: 15px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: var(--header);
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
 
-  <!-- MAHSULOT BATAFSIL SAHIFASI -->
-  <div id="productModal" class="modal">
-    <div class="modal-box product-page-modal">
-      <button class="close" id="closeProductModal" type="button">×</button>
-      <div id="productDetailContent" class="product-detail-content"></div>
-    </div>
-  </div>
+.logo {
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
 
-  <!-- BUYURTMA SAHIFASI -->
-  <div id="orderModal" class="modal">
-    <div class="modal-box order-page-modal">
-      <button class="close" id="closeOrderModal" type="button">×</button>
+.logo span {
+  color: #888888;
+}
 
-      <p class="tag">VORTEX STORE</p>
-      <h2>BUYURTMA BERISH</h2>
+.header nav {
+  display: flex;
+  gap: 25px;
+}
 
-      <div id="orderProductInfo"></div>
+.header nav a {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
 
-      <form id="orderForm">
-        <input type="hidden" id="orderProductId">
+.header nav a:hover {
+  color: var(--muted);
+}
 
-        <label>ISM FAMILIYA</label>
-        <input id="orderName" required maxlength="100" placeholder="Ism familiya">
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 
-        <label>MANZIL</label>
-        <input id="orderAddress" required maxlength="300" placeholder="Manzilingiz">
+.theme-btn,
+.admin-btn {
+  width: 85px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-size: 13px;
+}
 
-        <label>TELEFON RAQAM</label>
-        <input id="orderPhone" required type="tel" placeholder="+998">
+.hero {
+  min-height: 500px;
+  padding: 110px 8%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 80% 50%, #252525 0%, transparent 50%),
+    var(--bg);
+}
 
-        <label>TELEGRAM USERNAME</label>
-        <input id="orderTelegram" required placeholder="@username">
+.tag {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
 
-        <button type="submit">BUYURTMANI YUBORISH →</button>
-      </form>
+.hero h1 {
+  font-size: clamp(45px, 8vw, 90px);
+  font-weight: 900;
+  line-height: .95;
+  letter-spacing: -3px;
+}
 
-      <p id="orderStatus"></p>
-    </div>
-  </div>
+.hero h1 span {
+  color: #777777;
+}
 
-  <!-- SHAXSIY KABINET -->
-  <div id="accountModal" class="modal">
-    <div class="modal-box">
-      <button class="close" id="closeAccountModal" type="button">×</button>
-      <p class="tag">VORTEX STORE</p>
-      <h2>SHAXSIY KABINET</h2>
+.hero > p:not(.tag) {
+  margin-top: 25px;
+  color: var(--muted);
+}
 
-      <form id="accountForm">
-        <label for="accountName">ISM</label>
-        <input id="accountName" required maxlength="100" placeholder="Ismingiz" autocomplete="name">
+.main-btn {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 16px 30px;
+  background: #ffffff;
+  color: #000000;
+  font-weight: bold;
+  font-size: 12px;
+  border-radius: 3px;
+}
 
-        <label for="accountPhone">TELEFON RAQAM</label>
-        <input id="accountPhone" required type="tel" maxlength="20" placeholder="+998" autocomplete="tel">
+.products,
+.complaint,
+.chat-section {
+  padding: 80px 7%;
+  max-width: 1500px;
+  margin: auto;
+}
 
-        <button id="accountSubmit" type="submit">KIRISH →</button>
-      </form>
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 35px;
+}
 
-      <p id="accountStatus" role="status"></p>
-      <p class="account-note">Ma’lumotlar va buyurtmalar tarixi faqat shu qurilmada saqlanadi.</p>
+.section-heading h2,
+.complaint h2,
+.chat-section h2,
+.admin-panel h2 {
+  font-size: 30px;
+  font-weight: 900;
+}
 
-      <div id="accountCabinet" hidden>
-        <h3>BUYURTMALAR TARIXI</h3>
-        <div id="orderHistory"></div>
-        <button id="accountLogout" class="logout" type="button">CHIQISH</button>
-      </div>
-    </div>
-  </div>
+.product-counter {
+  text-align: right;
+  padding: 15px 20px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
 
-  <!-- SHIKOYAT -->
-  <section class="complaint" id="complaint">
-    <p class="tag">CUSTOMER SUPPORT</p>
-    <h2>SHIKOYAT YUBORISH</h2>
+.product-counter span {
+  display: block;
+  font-size: 27px;
+  font-weight: bold;
+}
 
-    <form id="complaintForm">
-      <input id="complaintName" placeholder="Ismingiz" required>
-      <textarea id="complaintText" placeholder="Shikoyatingiz..." required></textarea>
-      <button type="submit">YUBORISH →</button>
-    </form>
+.product-counter small {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
 
-    <p id="complaintMessage"></p>
-  </section>
+/* BARCHA MAHSULOT KARTALARI TENG */
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 25px;
+  align-items: stretch;
+}
 
-  <!-- LIVE CHAT -->
-  <section class="chat-section" id="chat">
-    <p class="tag">COMMUNITY</p>
-    <h2>VORTEX LIVE CHAT</h2>
+.product-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  border-radius: 7px;
+  transition: .2s;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+}
 
-    <div id="chatMessages" class="chat-messages"></div>
+.product-card:hover {
+  transform: translateY(-4px);
+  border-color: #888888;
+}
 
-    <form id="chatForm" class="chat-form">
-      <input id="chatName" placeholder="Ismingiz" required>
-      <input id="chatText" placeholder="Xabaringiz..." required>
-      <button type="submit">YUBORISH</button>
-    </form>
+.product-card > img {
+  width: 100%;
+  height: 240px;
+  object-fit: contain;
+  display: block;
+  background: var(--input);
+  padding: 10px;
+}
 
-    <p id="chatStatus"></p>
-  </section>
-
-  <!-- ADMIN LOGIN -->
-  <div id="loginModal" class="modal">
-    <div class="modal-box">
-      <button id="closeModal" class="close" type="button">×</button>
-
-      <p class="tag">VORTEX CONTROL PANEL</p>
-      <h2>ADMIN LOGIN</h2>
-
-      <form id="loginForm">
-        <label>ADMIN NOMI</label>
-        <input id="adminName" required placeholder="Admin nomi">
-
-        <label>PAROL</label>
-        <input id="adminPassword" type="password" required placeholder="Parol">
-
-        <button type="submit">KIRISH →</button>
-      </form>
-
-      <p id="loginMessage"></p>
-    </div>
-  </div>
-
-  <!-- ADMIN PANEL -->
-  <section id="adminPanel" class="admin-panel">
-    <div class="admin-heading">
-      <div>
-        <p class="tag">VORTEX MANAGEMENT</p>
-        <h2>ADMIN PANEL</h2>
-      </div>
-
-      <button id="logoutButton" class="logout" type="button">CHIQISH</button>
-    </div>
-
-    <h3>MAHSULOT QO‘SHISH</h3>
-
-    <form id="productForm">
-      <label>MAHSULOT NOMI</label>
-      <input id="productName" required placeholder="Mahsulot nomi">
-
-      <label>NARXI (SO‘M)</label>
-      <input id="productPrice" type="number" min="1" required placeholder="Narxi">
-
-      <label>AFZALLIKLARI</label>
-      <textarea id="productAdvantages" placeholder="Mahsulot afzalliklari"></textarea>
-
-      <label>1-RASM</label>
-      <input id="productImage1" type="file" accept="image/*">
-
-      <label>2-RASM</label>
-      <input id="productImage2" type="file" accept="image/*">
-
-      <label>3-RASM</label>
-      <input id="productImage3" type="file" accept="image/*">
-
-      <label for="productStock">OMBORDAGI SONI (bo‘sh qolsa, hisoblanmaydi)</label>
-      <input id="productStock" type="number" min="0" step="1" placeholder="Masalan: 10">
-
-      <label for="productDiscount">CHEGIRMA (%)</label>
-      <input id="productDiscount" type="number" min="0" max="99" step="1" placeholder="0">
-
-      <label for="productImages360">360° RASMLAR (ketma-ket, 2–72 ta)</label>
-      <input id="productImages360" type="file" accept="image/*" multiple>
-
-      <button type="submit">MAHSULOT QO‘SHISH →</button>
-    </form>
-
-    <p id="productStatus"></p>
-
-    <h3>MAHSULOTLAR</h3>
-    <div id="adminProductList"></div>
-
-    <h3>BUYURTMALAR</h3>
-    <div id="adminOrderList"></div>
-
-    <h3>SHIKOYATLAR</h3>
-    <div id="complaintList"></div>
-  </section>
-</main>
-
-<footer>
-  <div class="logo">VORTEX<span>.</span></div>
-  <p>© 2026 VORTEX STORE</p>
-</footer>
-
-<script type="module" src="script.js"></script>
-</body>
-</html>
+.product-info {
+  padding: 20px;
+  display:
